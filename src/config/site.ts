@@ -7,6 +7,8 @@ export const siteConfig = {
   name: "gioxx/YOURLS",
   author: "Gioxx",
   githubUser: "gioxx",
+  siteUrl: "https://yourls.gxware.org",
+  ogImage: "https://yourls.gxware.org/og-image.png",
   githubUserUrl: "https://github.com/gioxx",
   siteRepoUrl: "https://github.com/gioxx/YOURLS.gioxx.org",
   blogUrl: "https://gioxx.org/tag/yourls/",
