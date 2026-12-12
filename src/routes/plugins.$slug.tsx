@@ -93,12 +93,16 @@ function PluginDetail() {
   const downloadUrl = stats?.downloadUrl ?? plugin.download;
   const repoName = plugin.github.split("/").pop() ?? plugin.slug;
   const zipName = `${repoName}-${version}.zip`;
+  // The download may be a release zipball (gioxx-<repo>-<sha>/), a release asset or a
+  // branch archive (<repo>-main/): unzip into a temporary folder and move its only
+  // folder into place, whatever its name.
+  const tmpDir = `${repoName}-tmp`;
   const sshCommands = [
     `wget -O ${zipName} "${downloadUrl}"`,
-    `unzip ${zipName}`,
-    `rm -rf ${repoName}/`,
-    `mv ${siteConfig.githubUser}-${repoName}-*/ ${repoName}/`,
-    `rm ${zipName}`,
+    `unzip -q ${zipName} -d ${tmpDir}`,
+    `rm -rf ${repoName}/ ${tmpDir}/__MACOSX/`,
+    `mv ${tmpDir}/*/ ${repoName}/`,
+    `rm -rf ${zipName} ${tmpDir}/`,
   ];
   const publishedAt = stats?.publishedAt
     ? new Date(stats.publishedAt).toLocaleDateString(locale, {
